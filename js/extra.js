@@ -1,4 +1,4 @@
-/* 第二、四層盤面：模式對照區、自檢抽屜；以及「人守住什麼」、穩定度徽章資料 */
+/* 第二、四層區塊：模式對照區、自檢抽屜；以及「人守住什麼」、穩定度徽章資料 */
 
 // 每個階段：AI 省了什麼／人不能交出去的判斷
 const HUMAN_ROLES = {
@@ -55,9 +55,10 @@ const PR_CHECKLIST = [
 /* ───── 第二層：模式對照區 ───── */
 function pagePatterns() {
   return `
-  <header class="shead indigo"><span class="badge indigo">盤面 ② ・因果與模式對照</span>
+  <header class="shead indigo"><span class="badge indigo">區塊 ② ・因果與模式對照</span>
     <h1>知道名詞不夠，要知道「什麼情境用哪個」 <small>Patterns &amp; Trade-offs</small></h1>
     <p class="lead">軟體工程的重點永遠是<b>取捨</b>。這一區把「改需求會動到哪裡」「哪種壞味道對應哪個模式」「改前 vs 改後」並排給你看。</p></header>
+  <section class="sec"><h2>⓪ 先看地圖：GoF 23 個模式與依賴方向</h2>${visBlock('GoF', true)}${visBlock('Dependency', true)}</section>
   <section class="sec"><h2>① C1–C5 矩陣：同一個變更，五種設計差多少</h2><p class="muted">選層次與變更，看代價；也可直接點矩陣的格子。</p><div class="card" id="patLab"></div></section>
   <section class="sec"><h2>② 壞味道 → 重構手法 → 對應模式</h2>
     <div class="table-wrap"><table class="matrix tall"><thead><tr><th>壞味道／情境</th><th>徵兆</th><th>重構手法</th><th>對應 Pattern</th></tr></thead><tbody>
@@ -72,7 +73,7 @@ function initPatterns() { WIDGETS.designLab.render($('#patLab')); }
 /* ───── 第四層：自檢抽屜 ───── */
 function pageToolkit() {
   return `
-  <header class="shead"><span class="badge">盤面 ④ ・隨查與自檢</span>
+  <header class="shead"><span class="badge">區塊 ④ ・隨查與自檢</span>
     <h1>自檢抽屜 <small>Toolkit</small></h1>
     <p class="lead">兩種用法：<b>考前速查</b>（隨機抽題、名詞連連看）；或<b>跟著專題逐步勾關卡</b>（每個階段的交付物、PR 審查清單）。進度存在你的瀏覽器。</p>
     <div class="tags"><a class="fchip" href="#/toolkit" data-jump="tk-drill">🎯 隨機抽題</a><a class="fchip" href="#/toolkit" data-jump="tk-match">🔗 名詞連連看</a><a class="fchip" href="#/toolkit" data-jump="tk-gates">✅ 專題關卡</a><a class="fchip" href="#/toolkit" data-jump="tk-pr">🧾 PR 審查清單</a><a class="fchip" href="#/glossary">📚 名詞辭典</a></div></header>

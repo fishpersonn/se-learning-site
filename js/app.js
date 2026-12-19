@@ -45,8 +45,8 @@ function closeTerm() { $('#modal').hidden = true; document.body.classList.remove
 const STAGE_VIS = {
   1: ['V-Model', 'Waterfall', 'Stakeholder', 'Acceptance Criteria', 'Verification vs Validation'],
   2: ['Use Case', 'Domain Model', 'Functional vs NFR', 'Traceability', 'Iteration', 'User Story'],
-  3: ['Layered Architecture', 'Hexagonal', 'ADR', 'Trade-off', 'Memory Layer', 'Knowledge Graph'],
-  4: ['OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Refactoring', 'God Class'],
+  3: ['Layered Architecture', 'Dependency', 'Hexagonal', 'ADR', 'Trade-off', 'Memory Layer', 'Knowledge Graph'],
+  4: ['GoF', 'OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Refactoring', 'God Class'],
   5: ['Structured Output', 'Guardrail', 'Fallback', 'HITL', 'AGENTS.md', 'Cognitive Debt'],
   6: ['TDD', 'Unit Test', 'EP_BVA', 'Test Oracle', 'Test Double', 'Mutation Testing', 'Code Coverage'],
   7: ['pyramid', 'Integration Test', 'Contract Test', 'CI/CD', 'Playwright'],
@@ -55,7 +55,7 @@ const STAGE_VIS = {
 };
 function visBlock(key, open, asDetails = true) {
   const v = VIS[key]; if (!v) return '';
-  const inner = `<div class="vbody">${v.body}</div>${v.read ? `<div class="vread"><b>🔎 怎麼看這張圖</b><ol>${v.read.map(r => `<li>${r}</li>`).join('')}</ol></div>` : ''}`;
+  const inner = `<div class="vbody">${rich(v.body)}</div>${v.read ? `<div class="vread"><b>🔎 怎麼看這張圖</b><ol>${v.read.map(r => `<li>${r}</li>`).join('')}</ol></div>` : ''}`;
   return asDetails ? `<details class="vis" ${open ? 'open' : ''}><summary>📊 ${v.t}</summary>${inner}</details>` : `<div class="vis open"><h5 class="vtitle">📊 看圖學習：${v.t}</h5>${inner}</div>`;
 }
 
@@ -96,12 +96,12 @@ function pageHome() {
   </section>
 
   <section class="block">
-    <h2 class="h2">四層盤面：從看懂概念到會用、會考、會做專案</h2>
+    <h2 class="h2">四層區塊：從看懂概念到會用、會考、會做專案</h2>
     <div class="layers">
-      <a class="layer l1" href="#vmodel-go" data-jump="vmodel"><small>盤面 ①</small><b>總覽與 V 模型主舞台</b><p>左翼規劃設計、底部實作、右翼測試驗證，與左移／右移。解決「只會背單章、不知道怎麼串」。</p></a>
-      <a class="layer l2" href="#/patterns"><small>盤面 ②</small><b>因果與模式對照區</b><p>五種設計層次 × C1–C5、壞味道對照、改前 vs 改後。解決「不知道該用哪一個」。</p></a>
-      <a class="layer l3" href="#/ai"><small>盤面 ③</small><b>AI 時代驗證與治理區</b><p>確定性 vs 機率性、護欄／退路／HITL、記憶／技能／圖譜、CMMI。解決「寫得快之後怎麼守品質」。</p></a>
-      <a class="layer l4" href="#/toolkit"><small>盤面 ④</small><b>隨查詞彙與自檢抽屜</b><p>名詞庫、隨機抽題、連連看、專題關卡、PR 審查清單。解決「臨時忘記、漏掉關卡」。</p></a>
+      <a class="layer l1" href="#vmodel-go" data-jump="vmodel"><small>區塊 ①</small><b>總覽與 V 模型主舞台</b><p>左翼規劃設計、底部實作、右翼測試驗證，與左移／右移。解決「只會背單章、不知道怎麼串」。</p></a>
+      <a class="layer l2" href="#/patterns"><small>區塊 ②</small><b>因果與模式對照區</b><p>五種設計層次 × C1–C5、壞味道對照、改前 vs 改後。解決「不知道該用哪一個」。</p></a>
+      <a class="layer l3" href="#/ai"><small>區塊 ③</small><b>AI 時代驗證與治理區</b><p>確定性 vs 機率性、護欄／退路／HITL、記憶／技能／圖譜、CMMI。解決「寫得快之後怎麼守品質」。</p></a>
+      <a class="layer l4" href="#/toolkit"><small>區塊 ④</small><b>隨查詞彙與自檢抽屜</b><p>名詞庫、隨機抽題、連連看、專題關卡、PR 審查清單。解決「臨時忘記、漏掉關卡」。</p></a>
     </div>
   </section>
 
