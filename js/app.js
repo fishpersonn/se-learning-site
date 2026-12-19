@@ -27,6 +27,7 @@ function openTerm(key) {
     <div class="mb plain"><h5>💡 白話解釋（一句話秒懂）</h5><p class="big">${rich(g.plain)}</p></div>
     <div class="mb life"><h5>☕ 生活中的例子</h5><p>${rich(g.life)}</p></div>
     <div class="mb pro"><h5>📘 專業解釋</h5><p>${rich(g.pro)}</p></div>
+    ${VIS[key] ? `<div class="mb visw">${visBlock(key, true, false)}</div>` : ''}
     <div class="mb3">
       <div class="why"><h5>❓ 為什麼需要？（前因）</h5><p>${rich(g.why)}</p></div>
       <div class="how"><h5>🛠️ 怎麼做？（做法）</h5><p>${rich(g.how)}</p></div>
@@ -38,6 +39,24 @@ function openTerm(key) {
   store.d.seen[key] = 1; store.save();
 }
 function closeTerm() { $('#modal').hidden = true; document.body.classList.remove('lock'); }
+
+/* ───── 圖解 ───── */
+const STAGE_VIS = {
+  1: ['V-Model', 'Waterfall', 'Stakeholder', 'Acceptance Criteria', 'Verification vs Validation'],
+  2: ['Use Case', 'Domain Model', 'Functional vs NFR', 'Traceability', 'Iteration', 'User Story'],
+  3: ['Layered Architecture', 'Hexagonal', 'ADR', 'Trade-off', 'Memory Layer', 'Knowledge Graph'],
+  4: ['OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Refactoring', 'God Class'],
+  5: ['Structured Output', 'Guardrail', 'Fallback', 'HITL', 'AGENTS.md', 'Cognitive Debt'],
+  6: ['TDD', 'Unit Test', 'EP_BVA', 'Test Oracle', 'Test Double', 'Mutation Testing', 'Code Coverage'],
+  7: ['pyramid', 'Integration Test', 'Contract Test', 'CI/CD', 'Playwright'],
+  8: ['System Test', 'Decision Table', 'Eval', 'Prompt Injection', 'Non-determinism', 'Hallucination'],
+  9: ['Acceptance Test', 'SLO', 'Error Budget', 'Canary Release', 'Shift-Right']
+};
+function visBlock(key, open, asDetails = true) {
+  const v = VIS[key]; if (!v) return '';
+  const inner = `<div class="vbody">${v.body}</div>${v.read ? `<div class="vread"><b>🔎 怎麼看這張圖</b><ol>${v.read.map(r => `<li>${r}</li>`).join('')}</ol></div>` : ''}`;
+  return asDetails ? `<details class="vis" ${open ? 'open' : ''}><summary>📊 ${v.t}</summary>${inner}</details>` : `<div class="vis open"><h5 class="vtitle">📊 看圖學習：${v.t}</h5>${inner}</div>`;
+}
 
 /* ───── 進度 ───── */
 const doneCount = () => Object.keys(store.d.done).filter(k => store.d.done[k]).length;
@@ -202,6 +221,8 @@ function pageStage(id) {
 
   ${w ? `<section class="sec lab"><h2>🧪 互動實驗：${esc(w.title.split('：')[0])}</h2><p class="muted">${esc(w.desc)}</p><div class="card" id="widgetRoot"></div></section>` : ''}
 
+  ${(STAGE_VIS[id] || []).length ? `<section class="sec"><h2>📊 圖解：看圖學會這些概念</h2><p class="muted">點開每一項，看真實的範例圖表與逐點解說。</p>${STAGE_VIS[id].map((k, i) => visBlock(k, i === 0)).join('')}</section>` : ''}
+
   <section class="sec"><h2>⚠️ 常見誤區</h2>
     <div class="pit">${s.pitfalls.map(p => `<div class="pit-i"><div class="no"><b>✗ 常見做法</b>${rich(p.wrong)}</div><div class="yes"><b>✓ 比較好的做法</b>${rich(p.right)}</div></div>`).join('')}</div></section>
 
@@ -306,7 +327,7 @@ function initGlossary() {
       return !q || (k + g.zh + g.plain + g.life + g.pro).toLowerCase().includes(q);
     }).sort((a, b) => GLOSSARY[a].zh.localeCompare(GLOSSARY[b].zh, 'zh-Hant'));
     $('#glCount').textContent = `顯示 ${list.length} / ${Object.keys(GLOSSARY).length} 個名詞`;
-    grid.innerHTML = list.length ? list.map(k => { const g = GLOSSARY[k], m = GLOSSARY_META.map[k] || ['process', []]; return `<button class="gcard" data-term="${esc(k)}"><small>${GLOSSARY_META.cats[m[0]]}${(m[1] || []).length ? '・第 ' + m[1].join('、') + ' 階段' : ''}${store.d.seen[k] ? '・✓ 看過' : ''}</small><b>${esc(g.zh)}</b><span>${esc(g.plain)}</span></button>`; }).join('') : '<p class="muted">找不到符合的名詞。</p>';
+    grid.innerHTML = list.length ? list.map(k => { const g = GLOSSARY[k], m = GLOSSARY_META.map[k] || ['process', []]; return `<button class="gcard" data-term="${esc(k)}"><small>${GLOSSARY_META.cats[m[0]]}${(m[1] || []).length ? '・第 ' + m[1].join('、') + ' 階段' : ''}${VIS[k] ? '・📊 有圖解' : ''}${store.d.seen[k] ? '・✓ 看過' : ''}</small><b>${esc(g.zh)}</b><span>${esc(g.plain)}</span></button>`; }).join('') : '<p class="muted">找不到符合的名詞。</p>';
   };
   $('#glQ').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
   $('#glCats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; c = b.dataset.c; $$('#glCats button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
