@@ -23,7 +23,8 @@ function openTerm(key) {
   const stages = (meta[1] || []).map(n => `<a href="#/stage/${n}" class="stage-link" data-close>第 ${n} 階段・${STAGES[n - 1].name}</a>`).join('');
   $('#modalTitle').textContent = g.zh;
   $('#modalCat').textContent = GLOSSARY_META.cats[meta[0]] || '名詞';
-  $('#modalBody').innerHTML = `
+  const bd = BADGES[key] ? `<div class="mb bdg-note">${badgeHTML(key)} ${esc(BADGES[key].d)}</div>` : '';
+  $('#modalBody').innerHTML = bd + `
     <div class="mb plain"><h5>💡 白話解釋（一句話秒懂）</h5><p class="big">${rich(g.plain)}</p></div>
     <div class="mb life"><h5>☕ 生活中的例子</h5><p>${rich(g.life)}</p></div>
     <div class="mb pro"><h5>📘 專業解釋</h5><p>${rich(g.pro)}</p></div>
@@ -34,7 +35,7 @@ function openTerm(key) {
       <div class="res"><h5>✨ 帶來什麼？（後果）</h5><p>${rich(g.result)}</p></div>
     </div>
     ${stages ? `<div class="mb where"><h5>📍 你會在這些階段遇到它</h5><div>${stages}</div></div>` : ''}`;
-  const m = $('#modal'); m.hidden = false; document.body.classList.add('lock');
+  monoify($('#modalBody')); const m = $('#modal'); m.hidden = false; document.body.classList.add('lock');
   $('#modalBox').scrollTop = 0; $('#modalClose').focus();
   store.d.seen[key] = 1; store.save();
 }
@@ -91,6 +92,16 @@ function pageHome() {
         <div><b>③ 動手玩實驗</b><span>用手感理解抽象概念</span></div>
         <div><b>④ 做小測驗</b><span>確認真的懂了</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="h2">四層盤面：從看懂概念到會用、會考、會做專案</h2>
+    <div class="layers">
+      <a class="layer l1" href="#vmodel-go" data-jump="vmodel"><small>盤面 ①</small><b>總覽與 V 模型主舞台</b><p>左翼規劃設計、底部實作、右翼測試驗證，與左移／右移。解決「只會背單章、不知道怎麼串」。</p></a>
+      <a class="layer l2" href="#/patterns"><small>盤面 ②</small><b>因果與模式對照區</b><p>五種設計層次 × C1–C5、壞味道對照、改前 vs 改後。解決「不知道該用哪一個」。</p></a>
+      <a class="layer l3" href="#/ai"><small>盤面 ③</small><b>AI 時代驗證與治理區</b><p>確定性 vs 機率性、護欄／退路／HITL、記憶／技能／圖譜、CMMI。解決「寫得快之後怎麼守品質」。</p></a>
+      <a class="layer l4" href="#/toolkit"><small>盤面 ④</small><b>隨查詞彙與自檢抽屜</b><p>名詞庫、隨機抽題、連連看、專題關卡、PR 審查清單。解決「臨時忘記、漏掉關卡」。</p></a>
     </div>
   </section>
 
@@ -205,7 +216,7 @@ function pageStage(id) {
 
   <section class="sec analogy"><h2>🏠 先用生活來理解：${esc(s.analogy.title)}</h2><p>${rich(s.analogy.text)}</p></section>
 
-  <section class="sec"><h2>❓ 為什麼需要這個階段？（前因）</h2>${s.whyExists.map(p => `<p>${rich(p)}</p>`).join('')}</section>
+  <section class="sec why"><h2>❓ 為什麼需要這個階段？（前因）</h2>${s.whyExists.map(p => `<p>${rich(p)}</p>`).join('')}</section>
 
   <section class="sec"><h2>📖 它到底是什麼？</h2>
     <div class="cols">
@@ -229,6 +240,10 @@ function pageStage(id) {
   <section class="sec aisec"><h2>🤖 AI 時代，這個階段要特別注意</h2>
     <div class="aigrid">${s.ai.map(a => `<div class="ai-i"><b>${esc(a.t)}</b><p>${rich(a.d)}</p></div>`).join('')}</div>
     <p><a href="#/ai">→ 看完整的「AI 時代的軟體工程」專章</a></p></section>
+
+  <section class="sec humans"><h2>🧠 這一階段：AI 省了什麼？人不能交出去的判斷是什麼？</h2>
+    <div class="hgrid"><div class="hs"><h3>🤖 AI 幫你省下</h3><ul>${HUMAN_ROLES[id].saves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="hk"><h3>🧠 人必須守住</h3><ul>${HUMAN_ROLES[id].keeps.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>
 
   <section class="sec"><h2>🔑 這個階段的關鍵名詞（點開查看）</h2><div class="tags">${s.terms.map(t => chip(t)).join(' ')}</div></section>
 
@@ -327,7 +342,7 @@ function initGlossary() {
       return !q || (k + g.zh + g.plain + g.life + g.pro).toLowerCase().includes(q);
     }).sort((a, b) => GLOSSARY[a].zh.localeCompare(GLOSSARY[b].zh, 'zh-Hant'));
     $('#glCount').textContent = `顯示 ${list.length} / ${Object.keys(GLOSSARY).length} 個名詞`;
-    grid.innerHTML = list.length ? list.map(k => { const g = GLOSSARY[k], m = GLOSSARY_META.map[k] || ['process', []]; return `<button class="gcard" data-term="${esc(k)}"><small>${GLOSSARY_META.cats[m[0]]}${(m[1] || []).length ? '・第 ' + m[1].join('、') + ' 階段' : ''}${VIS[k] ? '・📊 有圖解' : ''}${store.d.seen[k] ? '・✓ 看過' : ''}</small><b>${esc(g.zh)}</b><span>${esc(g.plain)}</span></button>`; }).join('') : '<p class="muted">找不到符合的名詞。</p>';
+    grid.innerHTML = list.length ? list.map(k => { const g = GLOSSARY[k], m = GLOSSARY_META.map[k] || ['process', []]; return `<button class="gcard" data-term="${esc(k)}"><small>${GLOSSARY_META.cats[m[0]]}${(m[1] || []).length ? '・第 ' + m[1].join('、') + ' 階段' : ''}${VIS[k] ? '・📊 有圖解' : ''}${store.d.seen[k] ? '・✓ 看過' : ''}</small><b>${esc(g.zh)} ${badgeHTML(k)}</b><span>${esc(g.plain)}</span></button>`; }).join('') : '<p class="muted">找不到符合的名詞。</p>';
   };
   $('#glQ').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
   $('#glCats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; c = b.dataset.c; $$('#glCats button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
@@ -344,23 +359,27 @@ function route() {
   if (h === '/') { html = pageHome(); init = initHome; }
   else if (m) { const id = +m[1]; html = pageStage(id); init = () => initStage(id); title = `第 ${id} 階段・${STAGES[id - 1]?.name || ''}｜軟體工程學習站`; }
   else if (h === '/ai') { html = pageAI(); title = 'AI 時代的軟體工程｜軟體工程學習站'; }
+  else if (h === '/patterns') { html = pagePatterns(); init = initPatterns; title = '模式對照區｜軟體工程學習站'; }
+  else if (h === '/toolkit') { html = pageToolkit(); init = initToolkit; title = '自檢抽屜｜軟體工程學習站'; }
   else if (h === '/glossary') { html = pageGlossary(); init = initGlossary; title = '名詞總辭典｜軟體工程學習站'; }
   else html = pageNotFound();
   view.innerHTML = rich(html); // 讓頁面內容裡的 {{名詞}} 也能生效
   document.title = title; window.scrollTo(0, 0);
-  $$('.topnav a').forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + (m ? '/stage/1' : h) || (m && a.dataset.nav === 'stages')));
-  init && init();
+  $$('.topnav a').forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + (m ? '/stage/1' : h)));
+  init && init(); monoify(view);
   $('#menu').classList.remove('open');
 }
 
 /* ───── 啟動 ───── */
 document.addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if (j) { e.preventDefault(); const go = () => { const t = document.getElementById(j.dataset.jump); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; if (location.hash !== j.getAttribute('href') && j.getAttribute('href').startsWith('#/')) { location.hash = j.getAttribute('href'); setTimeout(go, 60); } else go(); return; }
   const t = e.target.closest('[data-term]'); if (t) { openTerm(t.dataset.term); return; }
   if (e.target.closest('[data-close]') || e.target.id === 'modal' || e.target.id === 'modalClose') closeTerm();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerm(); });
 function applyTheme(t) {
-  const th = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const th = t || 'dark';
   document.documentElement.dataset.theme = th; $('#themeBtn').textContent = th === 'dark' ? '☀️' : '🌙';
 }
 $('#themeBtn').addEventListener('click', () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.d.theme = n; store.save(); applyTheme(n); });
