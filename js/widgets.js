@@ -366,7 +366,7 @@ WIDGETS.evalGate = {
         </div>
         <div class="ev-verdict ${pass ? 'ok' : 'no'}">${pass ? '🟢 通過閘門，可以上線。' : '🔴 未通過閘門，禁止上線。'}</div>
         ${m.fails.length ? `<div class="ev-fails"><b>失敗案例：</b>${m.fails.map(f => `<div>• ${esc(f)}</div>`).join('')}</div>` : ''}
-        <p class="hint">${cur === 'B' ? '模型 B 一般題只差一點點，但攻擊題錯了 1 題——高風險題的容錯是 0，所以不能上線。價格便宜不是理由。' : cur === 'D' ? '只是「改了一下提示詞」，分數就退步了。沒有 Eval 的話，你根本不會發現。' : cur === 'C' ? '分數比現有的更高，這才是「換模型有數據支持」。' : '目前使用中的基準線。'}</p>`;
+        <p class="hint">${cur === 'B' ? '模型 B 一般題只差一點點，但攻擊題錯了 1 題——高風險題的容錯是 0，所以不能上線。價格便宜不是理由。' : cur === 'D' ? '只是「改了一下提示詞」，分數就退步了。沒有 Eval 的話，你根本不會發現。' : cur === 'C' ? '分數比現有的更高，這才是「換模型有數據佐證」。' : '目前使用中的基準線。'}</p>`;
     };
     root.addEventListener('click', e => { const b = e.target.closest('#evM button'); if (!b) return; cur = b.dataset.k; $$('#evM button', root).forEach(x => x.classList.toggle('on', x === b)); upd(); });
     $('#evR', root).addEventListener('input', e => { th = +e.target.value; $('#evTh', root).textContent = th; upd(); });
@@ -391,7 +391,7 @@ WIDGETS.sloLab = {
         <div class="stats"><div class="stat"><b>${rate.toFixed(2)}%</b><span>實際成功率</span></div><div class="stat"><b>${Math.round(budget)}</b><span>本月錯誤預算（次）</span></div><div class="stat ${st}"><b>${Math.min(used, 999).toFixed(0)}%</b><span>預算已消耗</span></div></div>
         <div class="bar big"><i style="width:${Math.min(used, 100)}%" class="${st === 'no' ? 'r' : st === 'warn' ? 'y' : 'g'}"></i></div>
         <div class="ev-verdict ${st}">${st === 'ok' ? '🟢 預算充足：可以放心發布新功能、做實驗（Canary 放量）。' : st === 'warn' ? '🟡 預算剩不多：只發布低風險變更，並加強監控。' : '🔴 預算用光：凍結新功能，全力修穩定性（例如補強 Fallback）。'}</div>
-        <div class="loop"><button class="btn small" id="slAdd">把這週的壞案例（去識別化）加入 Eval 題庫</button> <span>題庫目前 <b>${evalN}</b> 題 — 回饋閉環：線上錯誤 → 新題目 → 下次上線前就會被擋下。</span></div>`;
+        <div class="loop"><button class="btn small" id="slAdd">把這週的壞案例（去識別化）加入 Eval 題庫</button> <span>題庫目前 <b>${evalN}</b> 題 — 回饋循環：線上錯誤 → 新題目 → 下次上線前就會被擋下。</span></div>`;
     };
     root.addEventListener('click', e => {
       const b = e.target.closest('#sloS button');
