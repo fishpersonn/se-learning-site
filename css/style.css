@@ -306,3 +306,7 @@ td.mono { background: none; color: var(--ink); padding: 9px 12px; white-space: n
 .gate { border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; padding: 0 14px; background: var(--surface); } .gate summary { cursor: pointer; padding: 10px 0; font-weight: 700; } .gate summary em { float: right; font-style: normal; font-family: var(--mono); color: var(--muted); }
 .prog-line { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } .prog-line .bar { flex: 1; margin: 0; }
 @media (max-width: 760px) { body { background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px; } }
+
+/* 縮寫全寫橫幅 */
+.mb.acro{background:rgba(96,165,250,.12);border:1px dashed var(--line,#3b5b8f);border-radius:10px;padding:10px 14px;font-size:.95rem;line-height:1.6}
+.mb.acro .mono{color:var(--accent,#7aa7ff);word-break:break-word}

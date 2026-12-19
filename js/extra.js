@@ -37,6 +37,9 @@ const GOF_ROWS = [
   ['各家付款 API 形狀不一', '參數、單位、回傳格式不同', 'Introduce Unified Interface', ['Adapter']],
   ['核准、取消回補、AI 確認', '重複流程、缺少反向操作', 'Replace Method with Method Object', ['Command']],
   ['套餐裡還有小套餐', '巢狀 if 與多層 for 迴圈', 'Polymorphism＋遞迴結構', ['Composite']],
+  ['訂單成立要通知多個對象', '每多一個通知就要改 Order', 'Extract Listener／Publish Event', ['Observer']],
+  ['訂單狀態一堆 if status ==', '規則散落、出現非法轉換', 'Replace Conditional with State', ['State']],
+  ['外送費、手續費、加料層層疊加', '功能組合造成類別爆炸', 'Replace Inheritance with Delegation', ['Decorator']],
   ['多個 AI 助理流程高度相似', 'loop／步數上限被複製貼上', 'Pull Up Skeleton Method', ['Template Method']]
 ];
 const PR_CHECKLIST = [
@@ -65,7 +68,7 @@ function pagePatterns() {
     ${GOF_ROWS.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${r[3].map(x => { const [k, l] = x.split('|'); return chip(k, l); }).join(' ')}</td></tr>`).join('')}</tbody></table></div>
     <div class="callout warn"><b>⚠️ 別過度設計：</b>${chip('Rule of Three')} 沒有真實痛點前，不要把簡單系統升到層次 4 或 5。類別從 2 個變 12 個，也是一種代價。</div></section>
   <section class="sec"><h2>③ 改前 vs 改後（點開看對照）</h2>
-    ${['God Class', 'Repository', 'Strategy', 'Factory', 'Adapter', 'Command', 'Composite', 'Bridge', 'Template Method', 'Refactoring', 'Trade-off'].map((k, i) => visBlock(k, i === 0)).join('')}</section>
+    ${['God Class', 'Repository', 'Strategy', 'Factory', 'Adapter', 'Command', 'Composite', 'Bridge', 'Template Method', 'Observer', 'State', 'Decorator', 'Refactoring', 'Trade-off'].map((k, i) => visBlock(k, i === 0)).join('')}</section>
   <section class="finish"><div class="pn"><a href="#/stage/4">← 第 4 階段・細部設計</a><a href="#/ai">下一區：AI 治理 →</a></div></section>`;
 }
 function initPatterns() { WIDGETS.designLab.render($('#patLab')); }
@@ -151,4 +154,76 @@ function monoify(root) {
   nodes.forEach(n => { re.lastIndex = 0; const f = document.createDocumentFragment(); let last = 0, m, s = n.nodeValue;
     while ((m = re.exec(s))) { f.append(s.slice(last, m.index)); const c = document.createElement('span'); c.className = 'id'; c.textContent = m[0]; f.append(c); last = m.index + m[0].length; }
     f.append(s.slice(last)); n.replaceWith(f); });
+}
+
+/* ── 縮寫全寫：點開名詞卡時，第一眼就看到完整英文與中文 ── */
+const ACRO = {
+  'CMMI': ['Capability Maturity Model Integration', '能力成熟度模型整合'],
+  'SLO': ['Service Level Objective', '服務水準目標'],
+  'TDD': ['Test-Driven Development', '測試驅動開發'],
+  'HITL': ['Human-in-the-Loop', '人在迴圈中（由人把關決定）'],
+  'RAG': ['Retrieval-Augmented Generation', '檢索增強生成'],
+  'OCP': ['Open/Closed Principle', '開放封閉原則'],
+  'SOLID': ['Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion', '五大物件導向設計原則'],
+  'DIP': ['Dependency Inversion Principle', '依賴反轉原則'],
+  'DI': ['Dependency Injection', '依賴注入'],
+  'ADR': ['Architecture Decision Record', '架構決策紀錄'],
+  'BCE': ['Boundary–Control–Entity', '邊界／控制／實體'],
+  'GRASP': ['General Responsibility Assignment Software Patterns', '通用責任分配軟體模式'],
+  'UML': ['Unified Modeling Language', '統一塑模語言'],
+  'OIM': ['Object Interaction Model', '物件互動模型'],
+  'DCD': ['Design Class Diagram', '設計類別圖'],
+  'API': ['Application Programming Interface', '應用程式介面'],
+  'CI/CD': ['Continuous Integration / Continuous Delivery（或 Deployment）', '持續整合／持續交付（或部署）'],
+  'EP_BVA': ['Equivalence Partitioning & Boundary Value Analysis', '等價分割與邊界值分析'],
+  'GoF': ['Gang of Four', '四人幫'],
+  'NFR': ['Non-Functional Requirement', '非功能需求'],
+  'SOP': ['Standard Operating Procedure', '標準作業程序'],
+  'POS': ['Point of Sale', '銷售時點情報系統（收銀機）'],
+  'LLM': ['Large Language Model', '大型語言模型'],
+  'PR': ['Pull Request', '合併請求（程式碼審查單）'],
+  'E2E': ['End-to-End', '端對端'],
+  'V&V': ['Verification & Validation', '驗證與確認'],
+  'Eval': ['Evaluation', 'AI 評估'],
+  'Pub/Sub': ['Publish / Subscribe', '發布／訂閱'],
+  'AGENTS.md': ['Agents instruction file (Markdown)', '給 AI 代理的專案規則書'],
+  'DB': ['Database', '資料庫'],
+  'SDK': ['Software Development Kit', '軟體開發套件'],
+  'SQL': ['Structured Query Language', '結構化查詢語言'],
+  'CRUD': ['Create, Read, Update, Delete', '新增、讀取、更新、刪除'],
+  'MVP': ['Minimum Viable Product', '最小可行產品'],
+  'IM': ['Information Management', '資訊管理']
+};
+function acroBanner(key) {
+  const a = ACRO[key]; if (!a) return '';
+  return `<div class="mb acro"><b class="id">${esc(key)}</b> ＝ <span class="mono">${esc(a[0])}</span>　${esc(a[1])}</div>`;
+}
+Object.assign(ACRO, {
+  'AI': ['Artificial Intelligence', '人工智慧'],
+  'SLI': ['Service Level Indicator', '服務水準指標'],
+  'UAT': ['User Acceptance Testing', '使用者驗收測試'],
+  'REST': ['Representational State Transfer', '一種常見的 Web API 風格'],
+  'ORM': ['Object-Relational Mapping', '物件關聯對應'],
+  'JSON': ['JavaScript Object Notation', '一種常用的資料交換格式'],
+  'CI': ['Continuous Integration', '持續整合'],
+  'P95': ['95th percentile latency', '第 95 百分位延遲（95% 的請求比它快）'],
+  'UC': ['Use Case', '使用案例']
+});
+/* 在一張名詞卡內，每個縮寫「第一次出現」自動補全寫；不處理程式碼、圖、按鈕 */
+function expandAcro(root, selfKey) {
+  const keys = Object.keys(ACRO).filter(k => k !== selfKey).sort((a, b) => b.length - a.length);
+  const seen = new Set();
+  const esc2 = k => k.replace(/[.*+?^${}()|[\]\\\/&]/g, '\\$&');
+  const re = new RegExp('(?<![A-Za-z0-9_])(' + keys.map(esc2).join('|') + ')(?![A-Za-z0-9_]|（)', 'g');
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      return n.parentElement && !n.parentElement.closest('pre,code,button,svg,.acro,.vis,.visw,table,.term,h5') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const t = n.nodeValue; if (!re.test(t)) { re.lastIndex = 0; continue; } re.lastIndex = 0;
+    const out = t.replace(re, (m, k) => { if (seen.has(k)) return m; seen.add(k); return `${k}（${ACRO[k][0]}，${ACRO[k][1]}）`; });
+    if (out !== t) n.nodeValue = out;
+  }
 }

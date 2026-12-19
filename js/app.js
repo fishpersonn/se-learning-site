@@ -12,7 +12,7 @@ function chip(key, label) {
   const g = GLOSSARY[key];
   const text = label || (g ? g.zh.replace(/（.*$/, '') : key);
   if (!g) return esc(text);
-  return `<button type="button" class="term" data-term="${esc(key)}">${esc(text)}</button>`;
+  return `<button type="button" class="term" ${typeof ACRO!=='undefined'&&ACRO[key]?`title="${esc(ACRO[key][0])}（${esc(ACRO[key][1])}）" `:''}data-term="${esc(key)}">${esc(text)}</button>`;
 }
 const rich = s => String(s).replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, k, l) => chip(k.trim(), l));
 
@@ -24,7 +24,7 @@ function openTerm(key) {
   $('#modalTitle').textContent = g.zh;
   $('#modalCat').textContent = GLOSSARY_META.cats[meta[0]] || '名詞';
   const bd = BADGES[key] ? `<div class="mb bdg-note">${badgeHTML(key)} ${esc(BADGES[key].d)}</div>` : '';
-  $('#modalBody').innerHTML = bd + `
+  $('#modalBody').innerHTML = acroBanner(key) + bd + `
     <div class="mb plain"><h5>💡 白話解釋（一句話秒懂）</h5><p class="big">${rich(g.plain)}</p></div>
     <div class="mb life"><h5>☕ 生活中的例子</h5><p>${rich(g.life)}</p></div>
     <div class="mb pro"><h5>📘 專業解釋</h5><p>${rich(g.pro)}</p></div>
@@ -35,7 +35,7 @@ function openTerm(key) {
       <div class="res"><h5>✨ 帶來什麼？（後果）</h5><p>${rich(g.result)}</p></div>
     </div>
     ${stages ? `<div class="mb where"><h5>📍 你會在這些階段遇到它</h5><div>${stages}</div></div>` : ''}`;
-  monoify($('#modalBody')); const m = $('#modal'); m.hidden = false; document.body.classList.add('lock');
+  expandAcro($('#modalBody'), key); monoify($('#modalBody')); const m = $('#modal'); m.hidden = false; document.body.classList.add('lock');
   $('#modalBox').scrollTop = 0; $('#modalClose').focus();
   store.d.seen[key] = 1; store.save();
 }
@@ -46,7 +46,7 @@ const STAGE_VIS = {
   1: ['V-Model', 'Waterfall', 'Stakeholder', 'Acceptance Criteria', 'Verification vs Validation'],
   2: ['Use Case', 'Domain Model', 'Functional vs NFR', 'Traceability', 'Iteration', 'User Story'],
   3: ['Layered Architecture', 'Dependency', 'Hexagonal', 'ADR', 'Trade-off', 'Memory Layer', 'Knowledge Graph'],
-  4: ['GoF', 'OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Refactoring', 'God Class'],
+  4: ['GoF', 'OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Observer', 'State', 'Decorator', 'Refactoring', 'God Class'],
   5: ['Structured Output', 'Guardrail', 'Fallback', 'HITL', 'AGENTS.md', 'Cognitive Debt'],
   6: ['TDD', 'Unit Test', 'EP_BVA', 'Test Oracle', 'Test Double', 'Mutation Testing', 'Code Coverage'],
   7: ['pyramid', 'Integration Test', 'Contract Test', 'CI/CD', 'Playwright'],
