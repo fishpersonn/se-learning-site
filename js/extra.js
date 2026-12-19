@@ -68,7 +68,7 @@ function pagePatterns() {
     ${GOF_ROWS.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${r[3].map(x => { const [k, l] = x.split('|'); return chip(k, l); }).join(' ')}</td></tr>`).join('')}</tbody></table></div>
     <div class="callout warn"><b>⚠️ 別過度設計：</b>${chip('Rule of Three')} 沒有真實痛點前，不要把簡單系統升到層次 4 或 5。類別從 2 個變 12 個，也是一種代價。</div></section>
   <section class="sec"><h2>③ 改前 vs 改後（點開看對照）</h2>
-    ${['God Class', 'Repository', 'Strategy', 'Factory', 'Adapter', 'Command', 'Composite', 'Bridge', 'Template Method', 'Observer', 'State', 'Decorator', 'Refactoring', 'Trade-off'].map((k, i) => visBlock(k, i === 0)).join('')}</section>
+    ${['God Class', 'Repository', 'Strategy', 'Factory', 'Adapter', 'Command', 'Composite', 'Bridge', 'Template Method', 'Observer', 'State', 'Decorator', 'Abstract Factory', 'Builder', 'Singleton', 'Prototype', 'Facade', 'Proxy', 'Flyweight', 'Chain of Responsibility', 'Iterator', 'Mediator', 'Memento', 'Visitor', 'Interpreter', 'Refactoring', 'Trade-off'].map((k, i) => visBlock(k, i === 0)).join('')}</section>
   <section class="finish"><div class="pn"><a href="#/stage/4">← 第 4 階段・細部設計</a><a href="#/ai">下一區：AI 治理 →</a></div></section>`;
 }
 function initPatterns() { WIDGETS.designLab.render($('#patLab')); }

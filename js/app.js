@@ -46,7 +46,7 @@ const STAGE_VIS = {
   1: ['V-Model', 'Waterfall', 'Stakeholder', 'Acceptance Criteria', 'Verification vs Validation'],
   2: ['Use Case', 'Domain Model', 'Functional vs NFR', 'Traceability', 'Iteration', 'User Story'],
   3: ['Layered Architecture', 'Dependency', 'Hexagonal', 'ADR', 'Trade-off', 'Memory Layer', 'Knowledge Graph'],
-  4: ['GoF', 'OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Observer', 'State', 'Decorator', 'Refactoring', 'God Class'],
+  4: ['GoF', 'OIM', 'DCD', 'GRASP', 'BCE', 'Strategy', 'Adapter', 'Composite', 'Observer', 'State', 'Decorator', 'Abstract Factory', 'Builder', 'Singleton', 'Prototype', 'Facade', 'Proxy', 'Flyweight', 'Chain of Responsibility', 'Iterator', 'Mediator', 'Memento', 'Visitor', 'Interpreter', 'Refactoring', 'God Class'],
   5: ['Structured Output', 'Guardrail', 'Fallback', 'HITL', 'AGENTS.md', 'Cognitive Debt'],
   6: ['TDD', 'Unit Test', 'EP_BVA', 'Test Oracle', 'Test Double', 'Mutation Testing', 'Code Coverage'],
   7: ['pyramid', 'Integration Test', 'Contract Test', 'CI/CD', 'Playwright'],

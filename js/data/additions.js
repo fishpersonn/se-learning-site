@@ -6,7 +6,7 @@ Object.assign(GLOSSARY, {
     life: '像武術的「招式名稱」：教練只要喊「馬步」，所有人都知道要做什麼動作，不用從頭描述一次。',
     pro: '《Design Patterns》（Gamma、Helm、Johnson、Vlissides，俗稱 Gang of Four）收錄 23 個物件導向設計模式，分成建立型（怎麼產生物件）、結構型（怎麼組合物件）、行為型（物件怎麼分工與溝通）三類。注意：GRASP、Repository、六角架構都不是 GoF 的 23 個，它們來自別的書與作者。',
     why: '沒有共通名詞時，團隊每次都要重新描述同一種結構，溝通成本高，而且各自發明的解法品質不一。',
-    how: '不要背 23 個。先遇到「痛點」（if 鏈、外部 API 形狀不一、需要復原），再回來找對應的那一招；本站挑了最常用的 10 個詳細講。',
+    how: '不要背 23 個。先遇到「痛點」（if 鏈、外部 API 形狀不一、需要復原），再回來找對應的那一招；本站 23 個全部有圖解，最常用的是 Strategy、Observer、Factory、Adapter。',
     result: '設計討論可以用名字溝通：「這裡用 Strategy」，一句話代替十分鐘解釋；也比較不會硬套不需要的模式。'
   },
   'Dependency': {
@@ -25,37 +25,37 @@ STAGES[3].terms.unshift('GoF', 'Dependency');
 STAGES[2].terms.push('Dependency');
 
 VIS['GoF'] = {
-  t: 'GoF 23 個模式地圖（本站詳細講了其中 10 個）',
-  body: H.note('✅＝本站有名詞解釋與圖解，點名稱可看。其餘 13 個先認得名字與用途即可，遇到痛點再深入。') + H.tbl(['類別', '模式', '一句白話', '好食連鎖的情境', '本站'], [
-    { c: ['建立型<br><small>怎麼產生物件</small>', 'Factory Method／Abstract Factory', '把「建立哪一種」的決定交給工廠', '依名稱取得付款 Adapter', '✅ {{Factory}}'], cls: 'good' },
-    ['', 'Builder', '一步一步組裝複雜物件', '逐項組出一張訂單', ''],
-    ['', 'Singleton', '全系統只有一個實例', '全域設定檔（小心濫用）', ''],
-    ['', 'Prototype', '複製現有物件來建立新的', '複製一份套餐範本', ''],
+  t: 'GoF 23 個模式地圖（23 個全部有圖解）',
+  body: H.note('✅＝本站有名詞解釋與圖解，點名稱可看（23 個都有）。不用全背，先認得名字與用途，遇到痛點再回來查。') + H.tbl(['類別', '模式', '一句白話', '好食連鎖的情境', '本站'], [
+    { c: ['建立型<br><small>怎麼產生物件</small>', 'Factory Method／Abstract Factory', '把「建立哪一種」的決定交給工廠', '依名稱取得付款 Adapter', '✅ {{Factory}}／{{Abstract Factory}}'], cls: 'good' },
+    { c: ['', 'Builder', '一步一步組裝複雜物件', '逐項組出一張訂單', '✅ {{Builder}}'], cls: 'good' },
+    { c: ['', 'Singleton', '全系統只有一個實例', '全域設定檔（小心濫用）', '✅ {{Singleton}}'], cls: 'good' },
+    { c: ['', 'Prototype', '複製現有物件來建立新的', '複製一份套餐範本', '✅ {{Prototype}}'], cls: 'good' },
     { c: ['結構型<br><small>怎麼組合物件</small>', 'Adapter', '轉接頭：翻譯不同介面', 'LINE Pay SDK → PaymentGateway', '✅ {{Adapter}}'], cls: 'good' },
     { c: ['', 'Bridge', '抽象與實作各自獨立變化', '助理流程 × LLM 供應商', '✅ {{Bridge}}'], cls: 'good' },
     { c: ['', 'Composite', '單個與群組用同一介面', '套餐裡還有套餐', '✅ {{Composite}}'], cls: 'good' },
     { c: ['', 'Decorator', '一層層動態加功能', '訂單加「外送費」「手續費」', '✅ {{Decorator}}'], cls: 'good' },
-    ['', 'Facade', '給複雜子系統一個簡單門面', '一個 checkout() 包住下單流程', ''],
-    ['', 'Proxy', '替身代理，控制存取', '延遲載入菜單圖片', ''],
-    ['', 'Flyweight', '共用相同資料省記憶體', '共用菜單品項資料', ''],
+    { c: ['', 'Facade', '給複雜子系統一個簡單門面', '一個 checkout() 包住下單流程', '✅ {{Facade}}'], cls: 'good' },
+    { c: ['', 'Proxy', '替身代理，控制存取', '延遲載入菜單圖片', '✅ {{Proxy}}'], cls: 'good' },
+    { c: ['', 'Flyweight', '共用相同資料省記憶體', '共用菜單品項資料', '✅ {{Flyweight}}'], cls: 'good' },
     { c: ['行為型<br><small>怎麼分工溝通</small>', 'Strategy', '可抽換的演算法／規則', '各種折扣活動', '✅ {{Strategy}}'], cls: 'good' },
     { c: ['', 'Command', '把動作包成物件', '待核准的下單、可復原', '✅ {{Command}}'], cls: 'good' },
     { c: ['', 'Template Method', '父類別定骨架、子類別填空', 'AI 助理的固定流程', '✅ {{Template Method}}'], cls: 'good' },
     { c: ['', 'Observer', '狀態改變時通知訂閱者', '訂單成立 → 通知店員、廚房', '✅ {{Observer}}'], cls: 'good' },
     { c: ['', 'State', '依狀態改變行為', '訂單：待核准 → 製作中 → 完成', '✅ {{State}}'], cls: 'good' },
-    ['', 'Chain of Responsibility', '請求沿著處理鏈傳遞', '退款：店員 → 店長 → 總部', ''],
-    ['', 'Iterator', '統一的逐項走訪方式', '走訪訂單明細', ''],
-    ['', 'Mediator', '由中介者協調多個物件', '點餐機、廚房螢幕、收銀機的協調', ''],
-    ['', 'Memento', '保存與還原狀態', '購物車暫存與還原', ''],
-    ['', 'Visitor', '不改類別就能新增操作', '對不同品項產生報表', ''],
-    ['', 'Interpreter', '定義簡單語言並解譯', '折扣規則描述語言', '']
+    { c: ['', 'Chain of Responsibility', '請求沿著處理鏈傳遞', '退款：店員 → 店長 → 總部', '✅ {{Chain of Responsibility}}'], cls: 'good' },
+    { c: ['', 'Iterator', '統一的逐項走訪方式', '走訪訂單明細', '✅ {{Iterator}}'], cls: 'good' },
+    { c: ['', 'Mediator', '由中介者協調多個物件', '點餐機、廚房螢幕、收銀機的協調', '✅ {{Mediator}}'], cls: 'good' },
+    { c: ['', 'Memento', '保存與還原狀態', '購物車暫存與還原', '✅ {{Memento}}'], cls: 'good' },
+    { c: ['', 'Visitor', '不改類別就能新增操作', '對不同品項產生報表', '✅ {{Visitor}}'], cls: 'good' },
+    { c: ['', 'Interpreter', '定義簡單語言並解譯', '折扣規則描述語言', '✅ {{Interpreter}}'], cls: 'good' }
   ]) + H.tbl(['常被誤認是 GoF，其實不是', '它是什麼', '出處'], [
     ['GRASP', '分配責任的 9 條原則（Controller、Expert、Creator…）', 'Larman'],
     ['Repository', '把資料存取集中封裝', '企業應用架構模式（PoEAA）'],
     ['Hexagonal 六角架構', '以 Port 與 Adapter 保護核心', 'Cockburn'],
     ['BCE', '介面／控制／實體的分類', 'Jacobson']
   ]),
-  read: ['23 個不用背：先看「類別」知道它在解決哪一種問題（建立、組合、分工）。', '綠色列是本站詳講的 10 個，涵蓋最常遇到的幾種痛點。', '最後一張小表提醒：GRASP、Repository、六角架構不屬於這 23 個，別混在一起考。']
+  read: ['23 個不用背：先看「類別」知道它在解決哪一種問題（建立、組合、分工）。', '綠色列是全部 23 個本站都有圖解。', '最後一張小表提醒：GRASP、Repository、六角架構不屬於這 23 個，別混在一起考。']
 };
 
 VIS['Dependency'] = {
